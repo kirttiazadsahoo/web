@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Box</title>
+    <style>
+        body { 
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #9af97e;
+        }
+        
+        h1 {
+            margin-top: 20px;
+        }
+        
+        .button-container {
+            margin: 20px;
+        }
+        
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 50px auto;
+            box-shadow: 0 10px 10px rgba(3, 3, 3, 0.1);
+        }
+        
+        .box {
+            width: 80px;
+            height: 80px;
+            margin: 5px;
+            background-color: #fcfbfb;
+            border: 1px solid #121112;
+            box-shadow: 0 10px 10px rgba(3, 3, 3, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Box Color</h1>
+    <div class="button-container">
+        <button id="play">Play</button>
+        <button id="stop">Stop</button>
+        <button id="reset">Reset</button>
+    </div>
+    <div class="box-container" id="boxContainer"></div>
+    <script>
+        const playButton = document.getElementById("play");
+        const stopButton = document.getElementById("stop");
+        const resetButton = document.getElementById("reset");
+        
+
+        const NUM_BOXES = 65; 
+        const COLORS = ["#ff7f7f", "#ffbf7f", "#ffff7f", "#fa2c2c","#472cfa","#fa2cec",  "#7fbfff", "#bf7fff","#0056b3","#007bff"];
+        let intervalId;
+        let currentBox = 0;
+
+
+            function createBoxes() {
+            boxContainer.innerHTML = "";
+                for (let i = 0; i < NUM_BOXES; i++) {
+                    const box = document.createElement("div");
+                    box.classList.add("box");
+                    boxContainer.appendChild(box);
+                }
+            }
+
+
+            function playAnimation() {
+            const boxes = document.querySelectorAll(".box");
+                if (currentBox >= boxes.length) currentBox = 0;
+
+            intervalId = setInterval(() => {
+                if (currentBox < boxes.length) {
+                    boxes[currentBox].style.backgroundColor = COLORS[currentBox % COLORS.length];
+                    currentBox++;
+                } else {
+                clearInterval(intervalId);
+                }
+                }, 200);
+            }
+
+
+            function stopAnimation() {
+                clearInterval(intervalId);
+            }
+
+
+            function resetAnimation() {
+                clearInterval(intervalId);
+                currentBox = 0;
+                const boxes = document.querySelectorAll(".box");
+                boxes.forEach(box => (box.style.backgroundColor = "#ddd"));
+            }
+
+
+            playButton.addEventListener("click", playAnimation);
+            stopButton.addEventListener("click", stopAnimation);
+            resetButton.addEventListener("click", resetAnimation);
+
+
+            createBoxes();
+    </script>
+</body>
+</html>
